@@ -1,0 +1,21 @@
+{
+  "name": "boutique",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply boutique-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply boutique-db --remote",
+    "db:seed:local": "wrangler d1 execute boutique-db --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute boutique-db --remote --file=./seed.sql"
+  },
+  "dependencies": {
+    "hono": "4.10.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

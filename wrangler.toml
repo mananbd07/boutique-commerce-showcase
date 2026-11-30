@@ -1,0 +1,29 @@
+name = "boutique"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+
+# Static frontend (HTML/CSS/JS) served by Cloudflare Assets.
+# API, admin, and image routes must reach the Worker before asset handling.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/images/*", "/admin", "/admin/*"]
+
+# D1 database binding used by src/index.ts as c.env.DB
+[[d1_databases]]
+binding = "DB"
+database_name = "boutique-db"
+database_id = "YOUR_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Optional custom domain routing (configure for your own Cloudflare zone)
+# routes = [{ pattern = "shop.example-boutique.in/*", zone_name = "example-boutique.in" }]
+
+# R2 bucket binding used by src/index.ts as c.env.BUCKET
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "boutique-images"
+
+[triggers]
+crons = ["*/10 * * * *"]

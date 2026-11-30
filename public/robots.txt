@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /category.html
+Allow: /product.html
+Allow: /account.html
+Allow: /policies.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /api/*

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — packingtoprofit</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF7F2',
+            blush: '#E8D5C4',
+            beige: '#D9C7B8',
+            accent: '#B5654A',
+            ink: '#2E2A27',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-blush/60 text-ink text-center text-xs py-1.5 px-4 font-medium border-b border-beige/60 tracking-wide">Welcome to our store ✨</div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-beige">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="/" class="font-serif text-xl tracking-wide hover:text-accent transition shrink-0">packingtoprofit</a>
+      <div class="relative flex-1 max-w-xs sm:max-w-md mx-1 sm:mx-4">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink/40">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </span>
+          <input type="text" id="globalSearchInput" placeholder="Search jackets, knits, or SKU (e.g. PTP-001)..."
+                 class="w-full bg-cream/70 border border-beige hover:border-accent/60 focus:border-accent rounded-full pl-9 pr-3.5 py-1.5 text-xs text-ink placeholder-ink/40 focus:outline-none transition shadow-sm" />
+        </div>
+        <div id="globalSearchDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-md border border-beige rounded-2xl shadow-xl max-h-96 overflow-y-auto z-50 divide-y divide-beige/40"></div>
+      </div>
+      <div class="flex items-center gap-3 text-sm shrink-0">
+        <a href="/" class="text-ink/70 hover:text-accent transition flex items-center gap-1 hidden sm:flex">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>Shop</span>
+        </a>
+        <a href="/account.html" aria-label="My Account & Orders" title="My Account & Orders" class="p-2 text-ink hover:text-accent transition flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 md:py-12">
+    <!-- Breadcrumb / Step Indicator -->
+    <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-ink/50 mb-8">
+      <a href="/" class="hover:text-ink">Shop</a>
+      <span>/</span>
+      <span class="text-accent font-medium">Checkout</span>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="emptyCartCard" class="hidden text-center py-20 bg-blush/20 rounded-3xl border border-beige/60 p-8 max-w-lg mx-auto">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blush/40 flex items-center justify-center text-accent">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      </div>
+      <h2 class="font-serif text-2xl mb-2">Your cart is empty</h2>
+      <p class="text-sm text-ink/70 mb-6">Looks like you haven't added anything to your cart yet.</p>
+      <a href="/" class="inline-block bg-accent text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-ink transition shadow-sm">
+        Explore Collection
+      </a>
+    </div>
+
+    <!-- Checkout Main Content -->
+    <div id="checkoutContent" class="grid lg:grid-cols-12 gap-10 items-start">
+
+      <!-- Left Column: Delivery & Payment Details -->
+      <div class="lg:col-span-7 space-y-8">
+
+        <!-- Form Error Banner -->
+        <div id="checkoutError" class="hidden bg-red-50 border border-red-200 text-red-800 text-sm p-4 rounded-2xl flex items-start gap-3">
+          <svg class="w-5 h-5 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div id="checkoutErrorText" class="flex-1 font-medium"></div>
+        </div>
+
+        <!-- Logged-in Customer Status Bar -->
+        <div id="checkoutAuthBar" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl p-4 flex items-center justify-between text-xs font-medium">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Logged in as <strong id="checkoutAuthName"></strong> (<span id="checkoutAuthPhone"></span>)</span>
+          </div>
+          <button type="button" id="checkoutSwitchAccountBtn" class="text-accent underline font-semibold hover:text-ink">
+            Switch account
+          </button>
+        </div>
+
+        <!-- Checkout Auth Gate Card (Shown when logged out) -->
+        <div id="checkoutAuthGateCard" class="hidden bg-white/80 backdrop-blur rounded-3xl border-2 border-accent/70 p-6 md:p-8 shadow-sm space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="uppercase tracking-wider text-[10px] text-accent font-bold">Step 1 &middot; Account Required</span>
+              <h2 class="font-serif text-2xl text-ink">Sign Up or Log In to Continue</h2>
+              <p class="text-xs text-ink/70 mt-1">Please sign in or create an account with your mobile number to place your order and track delivery in your portal.</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            </div>
+          </div>
+
+          <!-- Auth Tabs -->
+          <div class="flex border-b border-beige">
+            <button type="button" id="gateTabSignup" class="flex-1 py-2 text-xs font-semibold text-accent border-b-2 border-accent transition">
+              Create Account
+            </button>
+            <button type="button" id="gateTabLogin" class="flex-1 py-2 text-xs font-semibold text-ink/50 hover:text-ink transition">
+              Sign In
+            </button>
+          </div>
+
+          <!-- Alert message -->
+          <div id="gateAuthAlert" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+          <!-- Sign Up Form Inside Gate -->
+          <form id="gateSignupForm" class="space-y-3.5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="gate_name" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Full Name *</label>
+                <input type="text" id="gate_name" required placeholder="Priya Sharma"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label for="gate_phone" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Mobile Number *</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2.5 text-xs text-ink/50 select-none">+91</span>
+                  <input type="tel" id="gate_phone" required maxlength="15" placeholder="98765 43210"
+                         class="w-full bg-cream/50 border border-beige rounded-xl pl-10 pr-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="gate_email" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Email Address *</label>
+                <input type="email" id="gate_email" required placeholder="priya@example.com"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label for="gate_password" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Password (min 6 chars) *</label>
+                <input type="password" id="gate_password" required minlength="6" placeholder="Choose a secure password"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+
+            <button type="submit" id="gateSignupSubmitBtn"
+                    class="w-full bg-accent text-white py-3 rounded-full text-xs font-semibold hover:bg-ink transition shadow-sm">
+              Create Account &amp; Proceed to Checkout
+            </button>
+          </form>
+
+          <!-- Login Form Inside Gate -->
+          <form id="gateLoginForm" class="hidden space-y-3.5" novalidate>
+            <div>
+              <label for="gate_loginId" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Mobile Number or Email *</label>
+              <input type="text" id="gate_loginId" required placeholder="e.g. 9876543210 or priya@example.com"
+                     class="w-full bg-cream/50 border border-beige rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label for="gate_loginPwd" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1">Password *</label>
+              <input type="password" id="gate_loginPwd" required placeholder="Enter your password"
+                     class="w-full bg-cream/50 border border-beige rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent" />
+            </div>
+
+            <button type="submit" id="gateLoginSubmitBtn"
+                    class="w-full bg-accent text-white py-3 rounded-full text-xs font-semibold hover:bg-ink transition shadow-sm">
+              Sign In &amp; Proceed to Checkout
+            </button>
+          </form>
+        </div>
+
+        <div id="checkoutFormsWrapper" class="space-y-8">
+        <!-- Form: Delivery Details -->
+        <section class="bg-white/70 backdrop-blur rounded-3xl border border-beige p-6 md:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-7 h-7 rounded-full bg-accent/10 text-accent font-semibold text-sm flex items-center justify-center">1</span>
+            <h2 class="font-serif text-2xl">Delivery Details</h2>
+          </div>
+
+          <form id="checkoutForm" class="space-y-4" novalidate>
+            <div>
+              <label for="customerName" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">Full Name *</label>
+              <input type="text" id="customerName" required placeholder="Priya Sharma"
+                     class="w-full bg-cream/50 border border-beige rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+              <p id="err_customerName" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="phone" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">Mobile Number *</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-3 text-sm text-ink/50 select-none">+91</span>
+                  <input type="tel" id="phone" required maxlength="15" placeholder="98765 43210"
+                         class="w-full bg-cream/50 border border-beige rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+                </div>
+                <p id="err_phone" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+              <div>
+                <label for="email" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">Email (Optional)</label>
+                <input type="email" id="email" placeholder="priya@example.com"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+                <p id="err_email" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="address" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">Delivery Address *</label>
+              <textarea id="address" required rows="3" placeholder="Flat / House No., Building Name, Street, Landmark"
+                        class="w-full bg-cream/50 border border-beige rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition resize-none"></textarea>
+              <p id="err_address" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="city" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">City *</label>
+                <input type="text" id="city" required placeholder="Bengaluru"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+                <p id="err_city" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+              <div>
+                <label for="pincode" class="block text-xs uppercase tracking-wider font-medium text-ink/70 mb-1.5">Postal Pincode *</label>
+                <input type="text" id="pincode" required maxlength="6" placeholder="560001"
+                       class="w-full bg-cream/50 border border-beige rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+                <p id="err_pincode" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Section: Shipping Method -->
+        <section class="bg-white/70 backdrop-blur rounded-3xl border border-beige p-6 md:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-7 h-7 rounded-full bg-accent/10 text-accent font-semibold text-sm flex items-center justify-center">2</span>
+            <div>
+              <h2 class="font-serif text-2xl">Shipping Method</h2>
+              <p class="text-xs text-ink/60 mt-0.5">Transparent per-product delivery rates calculated automatically.</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Standard Delivery Radio Card -->
+            <label class="shipping-option flex items-start gap-4 p-4 rounded-2xl border-2 border-accent bg-blush/20 cursor-pointer transition select-none">
+              <input type="radio" name="shipping_method" value="standard" checked class="mt-1 accent-accent w-4 h-4" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-sm text-ink">Standard Delivery <span class="text-accent font-semibold">(₹80 / item)</span></p>
+                  <span id="standardShippingTotalBadge" class="text-xs font-semibold text-ink bg-cream px-2.5 py-0.5 rounded-full border border-beige">₹80</span>
+                </div>
+                <p class="text-xs text-ink/60 mt-1">Delivered across India in <strong>5 to 7 business days</strong>.</p>
+              </div>
+            </label>
+
+            <!-- Express Delivery Radio Card -->
+            <label class="shipping-option flex items-start gap-4 p-4 rounded-2xl border-2 border-beige/80 bg-white/50 hover:bg-blush/10 cursor-pointer transition select-none">
+              <input type="radio" name="shipping_method" value="express" class="mt-1 accent-accent w-4 h-4" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-sm text-ink">Express Delivery <span class="text-accent font-semibold">(₹250 / item)</span></p>
+                  <span id="expressShippingTotalBadge" class="text-xs font-semibold text-accent bg-accent/10 px-2.5 py-0.5 rounded-full border border-accent/30">₹250</span>
+                </div>
+                <p class="text-xs text-ink/60 mt-1">Priority dispatch delivered in <strong>2 to 3 business days</strong>.</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- International Delivery Notice Box -->
+          <div class="mt-4 p-4 rounded-2xl bg-cream/60 border border-beige/70 text-xs text-ink/75 flex items-start gap-3">
+            <span class="text-lg">🌍</span>
+            <div class="flex-1">
+              <p class="font-semibold text-ink">International Delivery:</p>
+              <p class="mt-0.5 leading-relaxed">
+                For orders outside India, please contact us directly on WhatsApp at
+                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="text-accent underline font-semibold">+91 9876543210</a>
+                for custom shipping rates and delivery schedules.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Payment Method -->
+        <section class="bg-white/70 backdrop-blur rounded-3xl border border-beige p-6 md:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-7 h-7 rounded-full bg-accent/10 text-accent font-semibold text-sm flex items-center justify-center">3</span>
+            <h2 class="font-serif text-2xl">Payment Method</h2>
+          </div>
+
+          <div class="space-y-3">
+            <!-- COD Radio Card -->
+            <label class="payment-option flex items-start gap-4 p-4 rounded-2xl border-2 border-accent bg-blush/20 cursor-pointer transition select-none">
+              <input type="radio" name="payment_mode" value="cod" checked class="mt-1 accent-accent w-4 h-4" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-sm text-ink">Cash on Delivery <span class="text-accent font-semibold">(₹200 Advance Required)</span></p>
+                  <span class="text-[11px] bg-accent/15 text-accent px-2 py-0.5 rounded-full font-medium">Standard</span>
+                </div>
+                <p class="text-xs text-ink/60 mt-0.5">Pay ₹200 online now via UPI/card to confirm your order. Pay the remaining balance in cash on delivery.</p>
+              </div>
+            </label>
+
+            <!-- Online Payment Radio Card -->
+            <label class="payment-option flex items-start gap-4 p-4 rounded-2xl border-2 border-beige/80 bg-white/50 hover:bg-blush/10 cursor-pointer transition select-none">
+              <input type="radio" name="payment_mode" value="online" class="mt-1 accent-accent w-4 h-4" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-sm text-ink">Online Payment</p>
+                  <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">Instant</span>
+                </div>
+                <p class="text-xs text-ink/60 mt-0.5">UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Netbanking via Razorpay.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2 mt-6 text-xs text-ink/50 justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Safe &amp; secure 256-bit SSL encrypted checkout</span>
+          </div>
+        </section>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="bg-white/80 backdrop-blur rounded-3xl border border-beige p-6 md:p-8 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-beige/60 pb-4">
+            <h2 class="font-serif text-2xl">Order Summary</h2>
+            <span id="summaryItemCount" class="text-xs bg-blush/50 text-ink/70 px-2.5 py-1 rounded-full font-medium">0 items</span>
+          </div>
+
+          <!-- Items list -->
+          <div id="summaryItemsList" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Price Calculation -->
+          <div class="border-t border-beige/60 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between text-ink/70">
+              <span>Items Subtotal</span>
+              <span id="summarySubtotal" class="font-medium text-ink">₹0</span>
+            </div>
+            <div class="flex justify-between text-ink/70">
+              <span class="flex items-center gap-1.5">
+                <span>Shipping</span>
+                <span id="summaryShippingMethodBadge" class="text-[10px] bg-blush/60 text-ink/80 px-2 py-0.5 rounded-full font-medium">Standard</span>
+              </span>
+              <span id="summaryShippingFee" class="text-ink font-medium">₹0</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-3 border-t border-beige text-base">
+              <span class="font-serif text-lg">Total</span>
+              <span id="summaryTotal" class="font-serif text-2xl text-accent font-semibold">₹0</span>
+            </div>
+            <div id="advanceRow" class="hidden flex justify-between text-ink/70 pt-2 border-t border-beige/40">
+              <span class="flex items-center gap-1.5 font-medium text-accent">
+                <span>Advance Payable Now (Online)</span>
+              </span>
+              <span id="summaryAdvance" class="font-semibold text-accent">₹200</span>
+            </div>
+            <div id="codDueRow" class="hidden flex justify-between text-ink/70">
+              <span class="flex items-center gap-1.5 font-medium text-ink/80">
+                <span>Balance on Delivery (Cash)</span>
+              </span>
+              <span id="summaryCodDue" class="font-semibold text-ink">₹0</span>
+            </div>
+          </div>
+
+          <!-- Optional Review Card -->
+          <div class="bg-blush/20 rounded-2xl p-4 border border-beige/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-ink">Enjoying shopping with us? Leave a quick review (optional)</p>
+              <div id="checkoutStarPicker" class="flex items-center gap-1 select-none">
+                <button type="button" class="checkout-star text-lg text-amber-400 hover:scale-110 transition leading-none" data-rating="1">★</button>
+                <button type="button" class="checkout-star text-lg text-amber-400 hover:scale-110 transition leading-none" data-rating="2">★</button>
+                <button type="button" class="checkout-star text-lg text-amber-400 hover:scale-110 transition leading-none" data-rating="3">★</button>
+                <button type="button" class="checkout-star text-lg text-amber-400 hover:scale-110 transition leading-none" data-rating="4">★</button>
+                <button type="button" class="checkout-star text-lg text-amber-400 hover:scale-110 transition leading-none" data-rating="5">★</button>
+              </div>
+            </div>
+            <textarea id="checkoutReviewComment" rows="2" placeholder="Tell us how you liked the boutique experience..."
+                      class="w-full bg-cream/60 border border-beige rounded-xl p-2.5 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent transition resize-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="submitOrderBtn" type="button"
+                  class="w-full bg-accent text-white py-4 rounded-full font-medium text-sm tracking-wide hover:bg-ink transition flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+            <span id="submitBtnText">Pay ₹200 Advance &amp; Confirm COD</span>
+            <svg id="submitSpinner" class="hidden animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+          </button>
+
+          <p class="text-[11px] text-center text-ink/50 leading-relaxed">
+            By placing your order, you agree to packingtoprofit’s terms of service, returns policy, and privacy standards.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blush/40 border-t border-beige py-12 mt-12">
+    <div class="max-w-6xl mx-auto px-4 grid gap-8 md:grid-cols-3 text-sm">
+      <div>
+        <h3 class="font-serif text-lg mb-2">Contact</h3>
+        <p class="text-sm">
+          <a href="tel:+919876543210" class="hover:text-accent font-semibold text-ink">+91 9876543210</a>
+        </p>
+        <p class="text-xs text-ink/60 mt-1">Available on Call &amp; WhatsApp</p>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg mb-2">Follow Us</h3>
+        <div class="flex flex-col gap-2 text-xs">
+          <a href="https://instagram.com/demo-boutique" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent font-medium">
+            <svg class="w-4 h-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@demo-boutique</span>
+          </a>
+          <a href="https://instagram.com/demo-boutique-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent font-medium">
+            <svg class="w-4 h-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@demo-boutique-studio (Demo Studio)</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg mb-2">Policies</h3>
+        <ul class="space-y-1 text-xs text-ink/80">
+          <li><a href="/policies.html#shipping" class="hover:text-accent underline">Shipping &amp; Delivery</a></li>
+          <li><a href="/policies.html#returns" class="hover:text-accent underline">Returns &amp; Refunds</a></li>
+          <li><a href="/policies.html#privacy" class="hover:text-accent underline">Privacy Policy</a></li>
+          <li><a href="/policies.html#terms" class="hover:text-accent underline">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 mt-8 pt-6 border-t border-beige/60 text-center text-xs text-ink/60">
+      &copy; 2026 packingtoprofit. All rights reserved. &middot; Handcrafted with care.
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

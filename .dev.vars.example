@@ -1,0 +1,12 @@
+# Copy this file to .dev.vars for local development.
+# Used as a read-through fallback when an image is missing from local R2.
+DEV_R2_PUBLIC_URL=https://pub-<your-r2-id>.r2.dev
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+ADMIN_PASSWORD_HASH=pbkdf2_sha256$100000$<salt>$<derivedKey>
+
+# Automatic Server-Side WhatsApp Order Alerts (CallMeBot free alerts OR Meta Cloud API)
+CALLMEBOT_API_KEY=
+WHATSAPP_CLOUD_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=

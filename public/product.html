@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — packingtoprofit</title>
+  <meta name="description" content="Discover premium handcrafted jackets, blazers, and knitwear from packingtoprofit with ₹200 COD advance and PAN-India delivery." />
+  <meta property="og:site_name" content="packingtoprofit" />
+  <meta property="og:url" content="https://packingtoprofit.xyz" />
+  <meta property="og:title" content="Product Details — packingtoprofit" />
+  <meta property="og:description" content="Discover premium handcrafted jackets, blazers, and knitwear from packingtoprofit with ₹200 COD advance and PAN-India delivery." />
+  <meta property="og:type" content="product" />
+  <meta property="og:image" content="https://packingtoprofit.xyz/images/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Details — packingtoprofit" />
+  <meta name="twitter:description" content="Discover premium handcrafted jackets, blazers, and knitwear from packingtoprofit with ₹200 COD advance and PAN-India delivery." />
+  <meta name="twitter:image" content="https://packingtoprofit.xyz/images/logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { cream: '#FBF7F2', blush: '#E8D5C4', beige: '#D9C7B8', accent: '#B5654A', ink: '#2E2A27' },
+          fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+  <!-- Top Announcement Bar -->
+  <div class="bg-blush/60 text-ink text-center text-xs py-1.5 px-4 font-medium border-b border-beige/60 tracking-wide">Welcome to our store ✨</div>
+
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-beige">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="/" class="font-serif text-xl tracking-wide hover:text-accent transition shrink-0">packingtoprofit</a>
+      <div class="relative flex-1 max-w-xs sm:max-w-md mx-1 sm:mx-4">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink/40">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </span>
+          <input type="text" id="globalSearchInput" placeholder="Search jackets, knits, or SKU (e.g. PTP-001)..."
+                 class="w-full bg-cream/70 border border-beige hover:border-accent/60 focus:border-accent rounded-full pl-9 pr-3.5 py-1.5 text-xs text-ink placeholder-ink/40 focus:outline-none transition shadow-sm" />
+        </div>
+        <div id="globalSearchDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-md border border-beige rounded-2xl shadow-xl max-h-96 overflow-y-auto z-50 divide-y divide-beige/40"></div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <a href="/account.html" aria-label="My Account & Orders" title="My Account & Orders" class="p-2 text-ink hover:text-accent transition flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+        <button id="cartButton" type="button" aria-label="Open shopping cart" class="relative p-2 text-ink hover:text-accent transition flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 min-w-[1.25rem] h-5 bg-accent text-white text-[10px] font-semibold rounded-full px-1 flex items-center justify-center shadow-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="productMain" class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10"></main>
+
+  <!-- Footer -->
+  <footer class="bg-blush/40 border-t border-beige py-12 mt-16">
+    <div class="max-w-6xl mx-auto px-4 grid gap-8 md:grid-cols-3 text-sm">
+      <div>
+        <h3 class="font-serif text-lg mb-2">Contact</h3>
+        <p class="text-sm">
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="hover:text-accent font-semibold text-ink inline-flex items-center gap-1.5">
+            <span>WhatsApp: +91 9876543210</span>
+          </a>
+        </p>
+        <p class="text-xs text-ink/60 mt-1">Available on WhatsApp</p>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg mb-2">Follow Us</h3>
+        <div class="flex flex-col gap-2 text-xs">
+          <a href="https://instagram.com/demo-boutique" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent font-medium">
+            <svg class="w-4 h-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@demo-boutique</span>
+          </a>
+          <a href="https://instagram.com/demo-boutique-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent font-medium">
+            <svg class="w-4 h-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@demo-boutique-studio (Demo Studio)</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg mb-2">Policies</h3>
+        <ul class="space-y-1 text-xs text-ink/80">
+          <li><a href="/policies.html#shipping" class="hover:text-accent underline">Shipping &amp; Delivery</a></li>
+          <li><a href="/policies.html#returns" class="hover:text-accent underline">Returns &amp; Refunds</a></li>
+          <li><a href="/policies.html#privacy" class="hover:text-accent underline">Privacy Policy</a></li>
+          <li><a href="/policies.html#terms" class="hover:text-accent underline">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Size Chart Modal -->
+  <div id="sizeChartModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-beige max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 space-y-5">
+      <div class="flex justify-between items-center border-b border-beige/60 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📏</span>
+          <h3 class="font-serif text-2xl text-ink">Size Guide &amp; Measurements</h3>
+        </div>
+        <button type="button" onclick="window.closeSizeChartModal()" class="text-2xl text-ink/50 hover:text-ink leading-none px-2 py-1" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-2xl overflow-hidden border border-beige/60 bg-cream/40 flex items-center justify-center">
+          <img id="sizeChartImg" src="/images/size-chart.jpeg" alt="Size Chart"
+               class="w-full max-h-[60vh] object-contain"
+               onerror="this.classList.add('hidden'); document.getElementById('sizeChartFallbackTable').classList.remove('hidden');" />
+        </div>
+
+        <div id="sizeChartFallbackTable" class="space-y-4">
+          <p class="text-xs text-ink/70">Standard sizing guide for our outerwear, sweaters, and tailored jackets:</p>
+          <div class="overflow-x-auto rounded-2xl border border-beige/60">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-blush/30 font-serif text-ink border-b border-beige/60">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Size</th>
+                  <th class="px-4 py-3 font-semibold">Bust (Inches)</th>
+                  <th class="px-4 py-3 font-semibold">Waist (Inches)</th>
+                  <th class="px-4 py-3 font-semibold">Fit Recommendation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-beige/40 text-ink/80">
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">XS</td><td class="px-4 py-2.5">30 – 32 in</td><td class="px-4 py-2.5">24 – 26 in</td><td class="px-4 py-2.5">Petite / Slim fit</td></tr>
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">S</td><td class="px-4 py-2.5">32 – 34 in</td><td class="px-4 py-2.5">26 – 28 in</td><td class="px-4 py-2.5">Standard fit</td></tr>
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">M</td><td class="px-4 py-2.5">34 – 36 in</td><td class="px-4 py-2.5">28 – 30 in</td><td class="px-4 py-2.5">Comfortable layering fit</td></tr>
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">L</td><td class="px-4 py-2.5">36 – 38 in</td><td class="px-4 py-2.5">30 – 32 in</td><td class="px-4 py-2.5">Relaxed fit</td></tr>
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">XL</td><td class="px-4 py-2.5">38 – 40 in</td><td class="px-4 py-2.5">32 – 34 in</td><td class="px-4 py-2.5">Roomy / Oversized ease</td></tr>
+                <tr class="hover:bg-cream/50"><td class="px-4 py-2.5 font-bold">XXL</td><td class="px-4 py-2.5">40 – 42 in</td><td class="px-4 py-2.5">34 – 36 in</td><td class="px-4 py-2.5">Full ease</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3 bg-blush/20 rounded-xl text-[11px] text-ink/70 space-y-1">
+            <p><strong>Measuring Tips:</strong> Measure around the fullest part of your bust keeping the tape level. For outerwear jackets meant for layering over thick knitwear, consider choosing one size up for maximum ease.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartOverlay" class="fixed inset-0 bg-black/30 hidden z-50"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-cream shadow-2xl translate-x-full transition-transform z-50 flex flex-col">
+    <div class="p-5 flex justify-between items-center border-b border-beige">
+      <h2 class="font-serif text-xl">Your Cart</h2>
+      <button id="closeCart" type="button" class="text-2xl leading-none">&times;</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    <div class="p-5 border-t border-beige">
+      <div class="flex justify-between text-sm mb-4">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <a id="checkoutButton" href="/checkout.html" class="block w-full text-center bg-accent text-white py-3 rounded-full hover:bg-ink transition">
+        Proceed to Checkout
+      </a>
+    </div>
+  </aside>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const identifier = (params.get('slug') || params.get('id') || '').trim();
+
+    function setProductStatus(message, isError) {
+      const main = document.getElementById('productMain');
+      if (!main) return;
+
+      main.innerHTML = `
+        <p class="col-span-full text-center py-16 ${isError ? 'text-accent' : 'text-ink/60'}">
+          ${escapeHtml(message)}
+        </p>
+      `;
+    }
+
+    function isVideoUrl(u) {
+      return typeof u === 'string' && /\.(mp4|webm)$/i.test(u);
+    }
+
+    function setupProductInteractions(product, imageUrls, sizes) {
+      const thumbnails = Array.from(document.querySelectorAll('.thumb-btn'));
+
+      thumbnails.forEach(function (button) {
+        button.addEventListener('click', function () {
+          const index = Number(button.dataset.index);
+
+          if (!Number.isInteger(index) || !imageUrls[index]) return;
+
+          const targetUrl = imageUrls[index];
+          const wrapper = document.getElementById('mainMediaWrapper');
+          if (wrapper) {
+            if (isVideoUrl(targetUrl)) {
+              wrapper.innerHTML = `<video id="mainProductMedia" src="${targetUrl}" controls autoplay playsinline class="w-full h-full object-cover"></video>`;
+            } else {
+              wrapper.innerHTML = `<img id="mainProductMedia" src="${targetUrl}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null;this.src=window.PLACEHOLDER_IMAGE">`;
+            }
+          }
+
+          thumbnails.forEach(function (thumb) {
+            thumb.classList.remove('border-accent');
+            thumb.classList.add('border-transparent');
+            thumb.setAttribute('aria-current', 'false');
+          });
+
+          button.classList.add('border-accent');
+          button.classList.remove('border-transparent');
+          button.setAttribute('aria-current', 'true');
+        });
+      });
+
+      let selectedSize = null;
+      let maxStock = 0;
+      let quantity = 1;
+
+      const addButton = document.getElementById('addToCart');
+      const qtyMinus = document.getElementById('qtyMinus');
+      const qtyPlus = document.getElementById('qtyPlus');
+      const qtyValue = document.getElementById('qtyValue');
+      const stockHint = document.getElementById('stockHint');
+      const cartNotice = document.getElementById('cartNotice');
+      const sizeButtons = Array.from(document.querySelectorAll('.size-btn'));
+
+      function updateQuantityUI() {
+        qtyValue.textContent = String(quantity);
+        qtyMinus.disabled = quantity <= 1;
+        qtyPlus.disabled = !selectedSize || quantity >= maxStock;
+        addButton.disabled = !selectedSize || maxStock <= 0;
+        stockHint.textContent = selectedSize
+          ? `${maxStock} available in size ${selectedSize}`
+          : 'Select a size to see available stock.';
+      }
+
+      sizeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          if (button.disabled || Number(button.dataset.stock) <= 0) return;
+
+          sizeButtons.forEach(function (sizeButton) {
+            sizeButton.classList.remove('bg-ink', 'text-white', 'border-ink');
+            sizeButton.setAttribute('aria-pressed', 'false');
+          });
+
+          button.classList.add('bg-ink', 'text-white', 'border-ink');
+          button.setAttribute('aria-pressed', 'true');
+
+          selectedSize = button.dataset.size || null;
+          maxStock = Math.max(0, Number(button.dataset.stock) || 0);
+          quantity = 1;
+
+          if (cartNotice) cartNotice.textContent = '';
+          updateQuantityUI();
+        });
+      });
+
+      qtyMinus.addEventListener('click', function () {
+        if (quantity > 1) {
+          quantity -= 1;
+          updateQuantityUI();
+        }
+      });
+
+      qtyPlus.addEventListener('click', function () {
+        if (selectedSize && quantity < maxStock) {
+          quantity += 1;
+          updateQuantityUI();
+        }
+      });
+
+      addButton.addEventListener('click', function () {
+        if (!selectedSize || maxStock <= 0) return;
+
+        const added = addToCart({
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          image: imageUrls[0] || '',
+          size: selectedSize,
+          quantity,
+          maxStock,
+        });
+
+        if (added) {
+          if (cartNotice) {
+            cartNotice.textContent = `Added ${quantity} × ${selectedSize} to your cart.`;
+          }
+          openCart();
+        } else if (cartNotice) {
+          cartNotice.textContent = 'This item is currently unavailable.';
+        }
+      });
+
+      updateQuantityUI();
+    }
+
+    function renderProduct(product) {
+      const name = escapeHtml(product.name || 'Untitled');
+      const description = escapeHtml(product.description || '');
+      const imageKeys =
+        Array.isArray(product.images) && product.images.length
+          ? product.images
+          : [product.image_key].filter(Boolean);
+      const imageUrls = imageKeys.map(imageUrl);
+      const primaryImage = imageUrls[0] || imageUrl(null);
+      const sizes = Array.isArray(product.sizes)
+        ? product.sizes.map(function (size) {
+            return {
+              size: String(size.size ?? ''),
+              stock: Math.max(0, Number(size.stock) || 0),
+            };
+          })
+        : [];
+      const totalStock = sizes.reduce(function (sum, size) {
+        return sum + size.stock;
+      }, 0);
+      const outOfStock = totalStock <= 0;
+
+      document.title = `${product.name || 'Product'} — packingtoprofit`;
+
+      const isFirstVideo = isVideoUrl(primaryImage);
+      const gallery = `
+        <div class="space-y-3">
+          <div id="mainMediaWrapper" class="w-full rounded-3xl overflow-hidden aspect-[3/4] shadow-lg bg-blush/30">
+            ${
+              isFirstVideo
+                ? `<video id="mainProductMedia" src="${primaryImage}" controls playsinline class="w-full h-full object-cover"></video>`
+                : `<img id="mainProductMedia" src="${primaryImage}" alt="${name}" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null;this.src=window.PLACEHOLDER_IMAGE">`
+            }
+          </div>
+          ${
+            imageUrls.length > 1
+              ? `
+                <div id="productThumbnails" class="grid grid-cols-4 gap-2">
+                  ${imageUrls
+                    .map(function (url, index) {
+                      return `
+                        <button type="button"
+                                class="thumb-btn overflow-hidden rounded-xl border-2 ${index === 0 ? 'border-accent' : 'border-transparent'} bg-blush/30"
+                                data-index="${index}"
+                                aria-label="View image ${index + 1}"
+                                aria-current="${index === 0 ? 'true' : 'false'}">
+                          <img src="${url}" alt="${name} view ${index + 1}"
+                               class="w-full aspect-[3/4] object-cover"
+                               loading="lazy"
+                               onerror="this.onerror=null;this.src=window.PLACEHOLDER_IMAGE">
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+
+      const codeBadge = product.product_code
+        ? `<span class="inline-block bg-blush/60 text-ink/75 text-xs px-2.5 py-0.5 rounded-full font-mono font-medium border border-beige/60">Code: ${escapeHtml(product.product_code)}</span>`
+        : '';
+
+      const details = `
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2 mb-3">
+            <p class="uppercase tracking-[0.25em] text-xs text-accent">packingtoprofit</p>
+            ${codeBadge}
+          </div>
+          <h1 class="font-serif text-3xl md:text-4xl mb-2">${name}</h1>
+          <p class="text-xl text-accent mb-6">${formatPrice(product.price)}</p>
+          <p class="text-ink/80 leading-relaxed whitespace-pre-line mb-8">${description}</p>
+
+          ${
+            outOfStock
+              ? '<p class="mb-6 font-medium text-accent">Out of stock</p>'
+              : `
+                <div class="mb-6">
+                  <div class="flex items-center justify-between mb-2">
+                    <p class="text-sm font-medium">Select Size</p>
+                    <button type="button" onclick="window.openSizeChartModal()"
+                            class="inline-flex items-center gap-1.5 text-xs text-accent hover:underline font-semibold">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18M7 6v2M11 6v2M15 6v2M19 6v2M7 12v2M11 12v2M15 12v2M19 12v2M7 18v2M11 18v2M15 18v2M19 18v2"/></svg>
+                      <span>Size Guide</span>
+                    </button>
+                  </div>
+                  <div id="sizeOptions" class="flex flex-wrap gap-2">
+                    ${sizes
+                      .map(function (size) {
+                        const available = size.stock > 0;
+                        return `
+                          <button type="button"
+                                  data-size="${escapeHtml(size.size)}"
+                                  data-stock="${size.stock}"
+                                  class="size-btn px-4 py-2 border rounded-full text-sm transition ${
+                                    available
+                                      ? 'border-ink hover:border-accent hover:text-accent'
+                                      : 'opacity-40 cursor-not-allowed border-beige line-through'
+                                  }"
+                                  ${available ? '' : 'disabled aria-disabled="true"'}>
+                            ${escapeHtml(size.size)}
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                  <p id="sizeHint" class="text-xs text-ink/50 mt-2">Select a size to continue.</p>
+                </div>
+
+                <div class="mb-6">
+                  <p class="text-sm font-medium mb-2">Quantity</p>
+                  <div class="flex items-center gap-3">
+                    <button id="qtyMinus" type="button" class="px-3 py-1 border rounded disabled:opacity-40" disabled>−</button>
+                    <span id="qtyValue" class="min-w-6 text-center">1</span>
+                    <button id="qtyPlus" type="button" class="px-3 py-1 border rounded disabled:opacity-40" disabled>+</button>
+                  </div>
+                  <p id="stockHint" class="text-xs text-ink/50 mt-2">Select a size to see available stock.</p>
+                </div>
+
+                <button id="addToCart" type="button"
+                        class="bg-accent text-white px-8 py-3 rounded-full text-sm hover:bg-ink transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled>
+                  Add to Cart
+                </button>
+                <p id="cartNotice" class="text-sm text-accent mt-3" role="status" aria-live="polite"></p>
+              `
+          }
+        </div>
+      `;
+
+      const main = document.getElementById('productMain');
+      main.innerHTML = gallery + details;
+
+      if (!outOfStock) {
+        setupProductInteractions(product, imageUrls, sizes);
+      }
+    }
+
+    async function initProduct() {
+      if (typeof window.initGlobalSearch === 'function') {
+        window.initGlobalSearch('#globalSearchInput', '#globalSearchDropdown');
+      }
+      if (!identifier) {
+        setProductStatus('Product not found.', true);
+        return;
+      }
+
+      setProductStatus('Loading product…', false);
+
+      try {
+        const product = await api(`/api/products/${encodeURIComponent(identifier)}`);
+
+        if (!product || typeof product !== 'object' || Array.isArray(product)) {
+          throw new Error('Invalid product response');
+        }
+
+        renderProduct(product);
+      } catch (error) {
+        console.error('[product] Could not load product:', error);
+        const message =
+          error && error.message === 'Product not found'
+            ? 'Product not found.'
+            : 'Could not load this product. Please try again.';
+        setProductStatus(message, true);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProduct);
+    } else {
+      initProduct();
+    }
+  </script>
+</body>
+</html>

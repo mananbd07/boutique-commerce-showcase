@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Cloudflare Wrangler build & state
+.wrangler/
+dist/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Database / SQLite local files
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local environment & secrets
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.env.local
+
+# Explicitly keep documentation examples tracked
+!.dev.vars.example
